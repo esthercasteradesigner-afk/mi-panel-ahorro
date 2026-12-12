@@ -1,118 +1,498 @@
-
+?:::
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f2ed">
-<title>Mi dinero</title>
+<meta name="theme-color" content="#f8f5ed">
+<title>Mi espacio de ahorro</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f2ed;color:#24241f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:25px 18px 50px}
-main{max-width:600px;margin:auto}
-header{margin:18px 0 28px}
-small{color:#85847d;letter-spacing:1.5px;text-transform:uppercase;font-size:10px}
-h1{font-family:Georgia,serif;font-weight:400;font-size:35px;margin:8px 0}
-.total{background:#252720;color:#fff;padding:25px;border-radius:17px;margin-bottom:25px}
-.total small{color:#c5c5b9}
-.total strong{display:block;font-size:34px;font-weight:500;margin-top:8px}
-h2{font-size:17px;font-weight:600;margin:27px 0 13px}
-.funds{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.fund{background:#fff;border-radius:14px;padding:17px 14px}
-.fund .name{font-size:13px;color:#77766f}
-.fund strong{display:block;font-size:21px;margin:10px 0}
-.fund input{width:100%;border:0;border-bottom:1px solid #ddd;background:transparent;padding:8px 0;font-size:15px;color:#24241f}
-.note{font-size:11px;color:#85847d;line-height:1.5;margin-top:8px}
-.panel{background:#fff;border-radius:14px;padding:18px;margin-top:12px}
-label{display:block;font-size:12px;color:#77766f;margin:12px 0 6px}
-input,select{width:100%;padding:12px;border:1px solid #e4e2dc;border-radius:9px;background:#fff;font-size:15px;color:#24241f}
-button{width:100%;border:0;border-radius:9px;padding:13px;background:#252720;color:white;font-size:14px;margin-top:15px}
-.entry{padding:12px 0;border-bottom:1px solid #eee;font-size:13px;display:flex;justify-content:space-between;gap:10px}
-.entry:last-child{border:0}
-.positive{color:#36765b}.negative{color:#a44c43}
-footer{font-size:11px;color:#85847d;text-align:center;margin-top:28px}
-@media(max-width:360px){.funds{grid-template-columns:1fr}}
+:root {
+  --cream:#f8f5ed;
+  --ink:#34332f;
+  --muted:#858078;
+  --coral:#f3a18d;
+  --mint:#b9d9c7;
+  --lilac:#d4c7e9;
+  --yellow:#f3df91;
+  --white:#fffefa;
+}
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:28px 18px 50px;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+main { max-width:620px; margin:auto; }
+
+header { margin:8px 0 22px; }
+
+.eyebrow {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  color:var(--muted);
+}
+
+.reminder {
+  background:var(--white);
+  border-radius:18px;
+  padding:17px;
+  margin:18px 0 25px;
+}
+
+.reminder label {
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+
+.reminder-row {
+  display:flex;
+  gap:8px;
+}
+
+.reminder input {
+  flex:1;
+  min-width:0;
+  border:0;
+  background:transparent;
+  font-size:16px;
+  font-weight:600;
+  color:var(--ink);
+  outline:none;
+}
+
+.reminder button {
+  width:auto;
+  margin:0;
+  padding:9px 13px;
+  background:var(--ink);
+  color:white;
+}
+
+h2 {
+  font-size:17px;
+  margin:27px 0 13px;
+}
+
+.funds {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.fund {
+  min-width:0;
+  border-radius:20px;
+  padding:17px;
+  background:var(--white);
+}
+
+.fund.disponible { background:#f6c2b3; }
+.fund.emergencias { background:#c5dfd0; }
+.fund.intocable { background:#d9cdec; }
+.fund.ordenador { background:#f2e3a8; }
+
+.fund-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.fund-name {
+  font-size:13px;
+  font-weight:600;
+}
+
+.fund strong {
+  display:block;
+  font-size:21px;
+  margin:17px 0;
+  overflow-wrap:anywhere;
+}
+
+.fund input {
+  width:100%;
+  min-width:0;
+  padding:10px;
+  border:1px solid rgba(52,51,47,.2);
+  border-radius:9px;
+  background:rgba(255,255,255,.55);
+  color:var(--ink);
+  font-size:15px;
+}
+
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  background:var(--ink);
+  color:white;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.fund button {
+  width:100%;
+  margin-top:9px;
+  background:rgba(52,51,47,.85);
+}
+
+.laptop {
+  width:36px;
+  height:29px;
+  flex-shrink:0;
+}
+
+.note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  margin-top:12px;
+}
+
+.panel {
+  background:var(--white);
+  border-radius:18px;
+  padding:19px;
+  margin-top:12px;
+}
+
+label.field-label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin:12px 0 7px;
+}
+
+input, select {
+  font-family:inherit;
+}
+
+.field {
+  display:block;
+  width:100%;
+  padding:13px;
+  border:1px solid #e6e1d7;
+  border-radius:10px;
+  background:white;
+  color:var(--ink);
+  font-size:16px;
+  outline:none;
+}
+
+.field:focus, .fund input:focus {
+  border-color:#a99ac5;
+  outline:2px solid rgba(169,154,197,.15);
+}
+
+.submit {
+  width:100%;
+  margin-top:17px;
+  padding:14px;
+}
+
+.entry {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:13px 0;
+  border-bottom:1px solid #eeeae2;
+  font-size:13px;
+}
+
+.entry:last-child { border:0; }
+
+.entry-info { min-width:0; overflow-wrap:anywhere; }
+.entry-info small { display:block; color:var(--muted); margin-top:5px; }
+.positive { color:#38785b; }
+.negative { color:#ad5146; }
+
+.total {
+  text-align:center;
+  margin-top:32px;
+  padding:20px;
+}
+
+.total small {
+  color:var(--muted);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.total strong {
+  display:block;
+  font-size:25px;
+  margin-top:8px;
+}
+
+footer {
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:25px;
+}
+
+@media(max-width:360px) {
+  body { padding:20px 12px 40px; }
+  .fund { padding:13px; }
+  .fund strong { font-size:18px; }
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
-<small>Tu espacio financiero</small>
-<h1>Mi dinero.</h1>
+  <div class="eyebrow">Tu espacio de ahorro</div>
 </header>
 
-<section class="total">
-<small>Total ahorrado</small>
-<strong id="total">0,00 €</strong>
+<section class="reminder">
+  <label for="reminderText">Un recordatorio para ti</label>
+  <div class="reminder-row">
+    <input id="reminderText" type="text"
+      value="Respira: per a açò estan els dines."
+      aria-label="Editar recordatorio">
+    <button id="saveReminder" type="button">Guardar</button>
+  </div>
 </section>
 
-<h2>Mis ahorros</h2>
+<h2>Mis huchas</h2>
 <div class="funds" id="funds"></div>
+
 <p class="note">Tus cantidades se guardan en este dispositivo. No se conectan cuentas bancarias.</p>
 
 <h2>Registrar movimiento</h2>
 <section class="panel">
-<label>Hucha</label>
-<select id="bucket"></select>
-<label>Tipo de movimiento</label>
-<select id="type">
-<option value="add">Añadir dinero</option>
-<option value="remove">Retirar dinero</option>
-</select>
-<label>Importe (€)</label>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="Ej. 50">
-<label>Concepto</label>
-<input id="concept" type="text" placeholder="Ej. Trabajo de diseño">
-<button onclick="saveMovement()">Guardar movimiento</button>
+  <form id="movementForm">
+    <label class="field-label" for="bucket">Hucha</label>
+    <select class="field" id="bucket">
+      <option value="disponible">Disponible / estabilidad</option>
+      <option value="emergencias">Emergencias</option>
+      <option value="intocable">Intocable</option>
+      <option value="ordenador">Ordenador</option>
+    </select>
+
+    <label class="field-label" for="type">Tipo de movimiento</label>
+    <select class="field" id="type">
+      <option value="add">Añadir dinero</option>
+      <option value="remove">Retirar dinero</option>
+    </select>
+
+    <label class="field-label" for="amount">Importe (€)</label>
+    <input class="field" id="amount" type="text"
+      inputmode="decimal" placeholder="Ej. 50,00" required>
+
+    <label class="field-label" for="concept">Concepto</label>
+    <input class="field" id="concept" type="text"
+      placeholder="Ej. Trabajo de diseño">
+
+    <button class="submit" type="submit">Guardar movimiento</button>
+  </form>
 </section>
 
 <h2>Movimientos</h2>
 <section class="panel" id="history">
-<p class="note">Todavía no hay movimientos.</p>
+  <p class="note">Todavía no hay movimientos.</p>
 </section>
 
-<footer>Una forma más tranquila de organizar tu dinero.</footer>
+<section class="total">
+  <small>Total ahorrado</small>
+  <strong id="total">0,00 €</strong>
+</section>
+
+<footer>Un poco de orden, un poco de calma.</footer>
+
 </main>
+
 <script>
-const names={
-disponible:"Disponible / estabilidad",
-emergencias:"Emergencias",
-intocable:"Intocable",
-ordenador:"Ordenador"
+const names = {
+  disponible: "Disponible / estabilidad",
+  emergencias: "Emergencias",
+  intocable: "Intocable",
+  ordenador: "Ordenador"
 };
-let data=JSON.parse(localStorage.getItem("misAhorros")||"null")||{
-disponible:0,emergencias:0,intocable:0,ordenador:0,movements:[]
-};
-const euro=n=>Number(n).toLocaleString("es-ES",{style:"currency",currency:"EUR"});
-function render(){
-document.getElementById("total").textContent=euro(Object.keys(names).reduce((s,k)=>s+Number(data[k]||0),0));
-document.getElementById("funds").innerHTML=Object.keys(names).map(k=>`
-<div class="fund"><div class="name">${names[k]}</div>
-<strong>${euro(data[k])}</strong>
-<input type="number" min="0" step=".01" value="${data[k]}" aria-label="Actualizar ${names[k]}" onchange="updateFund('${k}',this.value)">
-</div>`).join("");
-document.getElementById("bucket").innerHTML=Object.keys(names).map(k=>`<option value="${k}">${names[k]}</option>`).join("");
-document.getElementById("history").innerHTML=data.movements.length?data.movements.slice().reverse().map(m=>`
-<div class="entry"><span>${m.concept}<br><span class="note">${m.name} · ${m.date}</span></span>
-<strong class="${m.amount>=0?'positive':'negative'}">${m.amount>=0?'+':'−'}${euro(Math.abs(m.amount))}</strong></div>`).join(""):'<p class="note">Todavía no hay movimientos.</p>';
+
+const euro = n => Number(n || 0).toLocaleString("es-ES", {
+  style:"currency",
+  currency:"EUR"
+});
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("misAhorros"));
+    if (saved && typeof saved === "object") {
+      return {
+        disponible:Number(saved.disponible) || 0,
+        emergencias:Number(saved.emergencias) || 0,
+        intocable:Number(saved.intocable) || 0,
+        ordenador:Number(saved.ordenador) || 0,
+        movements:Array.isArray(saved.movements) ? saved.movements : []
+      };
+    }
+  } catch(e) {}
+  return {
+    disponible:0,
+    emergencias:0,
+    intocable:0,
+    ordenador:0,
+    movements:[]
+  };
 }
-function persist(){localStorage.setItem("misAhorros",JSON.stringify(data));render()}
-function updateFund(k,v){if(v===""||Number(v)<0)return;data[k]=Number(v);persist()}
-function saveMovement(){
-let k=document.getElementById("bucket").value;
-let amount=Number(document.getElementById("amount").value);
-let type=document.getElementById("type").value;
-let concept=document.getElementById("concept").value.trim()||"Movimiento";
-if(!amount||amount<=0)return alert("Introduce un importe válido.");
-let change=type==="add"?amount:-amount;
-if(data[k]+change<0)return alert("No hay suficiente dinero en esa hucha.");
-data[k]=Math.round((data[k]+change)*100)/100;
-data.movements.push({name:names[k],concept,amount:change,date:new Date().toLocaleDateString("es-ES")});
-document.getElementById("amount").value="";
-document.getElementById("concept").value="";
-persist();
+
+let data = loadData();
+
+function persist() {
+  localStorage.setItem("misAhorros", JSON.stringify(data));
 }
+
+function parseAmount(value) {
+  return Number(String(value).trim().replace(",", "."));
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function render() {
+  const funds = document.getElementById("funds");
+
+  funds.innerHTML = Object.keys(names).map(key => `
+    <article class="fund ${key}">
+      <div class="fund-top">
+        <span class="fund-name">${names[key]}</span>
+        ${key === "ordenador" ? `
+          <svg class="laptop" viewBox="0 0 48 38" fill="none"
+            xmlns="http://www.w3.org/2000/svg" aria-label="Portátil">
+            <rect x="7" y="3" width="34" height="25" rx="3"
+              stroke="#34332f" stroke-width="2"/>
+            <path d="M3 32H45L42 35H6L3 32Z"
+              fill="#34332f"/>
+            <path d="M11 7H37V24H11V7Z"
+              fill="white" fill-opacity=".45"/>
+          </svg>` : ""}
+      </div>
+      <strong>${euro(data[key])}</strong>
+      <label class="field-label" for="balance-${key}">Actualizar saldo (€)</label>
+      <input id="balance-${key}" type="text" inputmode="decimal"
+        value="${data[key]}" aria-label="Nuevo saldo de ${names[key]}">
+      <button type="button" data-update="${key}">Actualizar</button>
+    </article>
+  `).join("");
+
+  const total = Object.keys(names).reduce((sum,key) =>
+    sum + Number(data[key] || 0), 0);
+
+  document.getElementById("total").textContent = euro(total);
+
+  const history = document.getElementById("history");
+
+  if (!data.movements.length) {
+    history.innerHTML = '<p class="note">Todavía no hay movimientos.</p>';
+  } else {
+    history.innerHTML = data.movements.slice().reverse().map(m => {
+      const amount = Number(m.amount) || 0;
+      return `
+        <div class="entry">
+          <div class="entry-info">
+            ${escapeHTML(m.concept || "Movimiento")}
+            <small>${escapeHTML(m.name || "")} · ${escapeHTML(m.date || "")}</small>
+          </div>
+          <strong class="${amount >= 0 ? "positive" : "negative"}">
+            ${amount >= 0 ? "+" : "−"}${euro(Math.abs(amount))}
+          </strong>
+        </div>`;
+    }).join("");
+  }
+}
+
+document.getElementById("funds").addEventListener("click", event => {
+  const button = event.target.closest("[data-update]");
+  if (!button) return;
+
+  const key = button.dataset.update;
+  const input = document.getElementById("balance-" + key);
+  const value = parseAmount(input.value);
+
+  if (input.value.trim() === "" || !Number.isFinite(value) || value < 0) {
+    alert("Introduce un saldo válido.");
+    return;
+  }
+
+  data[key] = Math.round(value * 100) / 100;
+  persist();
+  render();
+});
+
+document.getElementById("movementForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const key = document.getElementById("bucket").value;
+  const amountInput = document.getElementById("amount");
+  const amount = parseAmount(amountInput.value);
+  const type = document.getElementById("type").value;
+  const concept = document.getElementById("concept").value.trim() || "Movimiento";
+
+  if (amountInput.value.trim() === "" || !Number.isFinite(amount) || amount <= 0) {
+    alert("Introduce un importe válido.");
+    amountInput.focus();
+    return;
+  }
+
+  const change = type === "add" ? amount : -amount;
+  const newBalance = Number(data[key] || 0) + change;
+
+  if (newBalance < 0) {
+    alert("No hay suficiente dinero en esa hucha.");
+    return;
+  }
+
+  data[key] = Math.round(newBalance * 100) / 100;
+
+  data.movements.push({
+    name:names[key],
+    concept:concept,
+    amount:Math.round(change * 100) / 100,
+    date:new Date().toLocaleDateString("es-ES")
+  });
+
+  persist();
+  event.target.reset();
+  render();
+});
+
+const reminderInput = document.getElementById("reminderText");
+const savedReminder = localStorage.getItem("miRecordatorio");
+
+if (savedReminder !== null) {
+  reminderInput.value = savedReminder;
+}
+
+document.getElementById("saveReminder").addEventListener("click", () => {
+  localStorage.setItem("miRecordatorio", reminderInput.value);
+  alert("Recordatorio guardado.");
+});
+
 render();
 </script>
 </body>
 </html>
+```
